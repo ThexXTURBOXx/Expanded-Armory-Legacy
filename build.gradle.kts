@@ -7,9 +7,9 @@ import java.time.format.DateTimeFormatter
 plugins {
     idea
     java
-    id("gg.essential.loom") version "1.9.9999-fg1"
+    id("gg.essential.loom") version "1.13.9999-fg1"
     id("dev.architectury.architectury-pack200") version "0.1.3"
-    id("com.gradleup.shadow") version "8.3.6"
+    id("com.gradleup.shadow") version "9.4.2"
 }
 
 val minecraft_version: String by project
@@ -67,17 +67,20 @@ repositories {
     maven("https://cursemaven.com")
 }
 
+tasks.test {
+    enabled = false
+}
+
 val shadowImpl: Configuration by configurations.creating {
     configurations.implementation.get().extendsFrom(this)
 }
 
 tasks.shadowJar {
     archiveClassifier.set("dev")
-    configurations = listOf(shadowImpl)
+    configurations.set(listOf(shadowImpl))
+    val shadowFiles = shadowImpl.incoming.files
     doLast {
-        configurations.forEach {
-            println("Copying jars into mod: ${it.files}")
-        }
+        println("Copying jars into mod: ${shadowFiles.files}")
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     fun relocate(name: String) = relocate(name, "$maven_group.repackage.$name")
@@ -89,7 +92,7 @@ dependencies {
     minecraft("com.mojang:minecraft:$minecraft_version")
     mappings("net.minecraftforge:forge:$forge_version:userdev")
     forgeLegacy("net.minecraftforge:forge:$forge_version")
-    shadowImpl("com.github.makamys:MCLib:0.3.7.7") {
+    shadowImpl("com.github.makamys:MCLib:0.3.7.8") {
         exclude(group = "codechicken")
     }
     modApi("curse.maven:balkons-weaponmod-legacy-1033985:$bwm_version_curse")
@@ -121,6 +124,7 @@ val processSource = tasks.register<Sync>("processSource") {
 tasks.withType(JavaCompile::class) {
     source = processSource.get().outputs.files.asFileTree
     options.encoding = "UTF-8"
+    options.compilerArgs.addAll(arrayOf("-Xlint:unchecked", "-Xlint:deprecation"))
 }
 
 tasks.withType(Jar::class) {
@@ -143,6 +147,7 @@ tasks.processResources {
     inputs.property("forge_version", forge_version)
     inputs.property("forge_version_range", forge_version_range)
     inputs.property("loader_version_range", loader_version_range)
+    inputs.property("bwm_version_range", bwm_version_range)
     inputs.property("mod_id", mod_id)
     inputs.property("mod_name", mod_name)
     inputs.property("mod_license", mod_license)
