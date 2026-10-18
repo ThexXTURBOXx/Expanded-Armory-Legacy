@@ -42,8 +42,11 @@ public class AE2Integration {
         RegisterItems.createWeaponRecipes(quartzWeapons, "stickWood", "quartzNether");
     }
 
+    @SuppressWarnings("deprecation")
     private static void initCertus() {
+        // Target legacy/deprecated API to offer compatibility with older versions of AE2
         ItemStack certusIS = AEApi.instance().materials().materialCertusQuartzCrystal.stack(1);
+        if (certusIS == null) return;
         certusQuartz = EnumHelper.addToolMaterial("CERTUS_QUARTZ",
                 Item.ToolMaterial.IRON.getHarvestLevel(),
                 Item.ToolMaterial.IRON.getMaxUses(),
