@@ -1,7 +1,6 @@
 package com.mr208.ExpandedArmory.Thaumcraft;
 
 import ckathode.weaponmod.item.MeleeComponent;
-import com.mr208.ExpandedArmory.Items.ExArmItemMusket;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import java.util.List;
@@ -18,7 +17,6 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.api.IRepairable;
 import thaumcraft.api.IWarpingGear;
 
 public class VoidItemMusket extends ThaumicItemMusket implements IWarpingGear {
@@ -42,7 +40,7 @@ public class VoidItemMusket extends ThaumicItemMusket implements IWarpingGear {
     }
 
     @Override
-    public boolean hitEntity(@NotNull ItemStack weapon, EntityLivingBase victim, @NotNull EntityLivingBase attacker) {
+    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim, @NotNull EntityLivingBase attacker) {
         if (!victim.worldObj.isRemote && (!(victim instanceof EntityPlayer) || !(attacker instanceof EntityPlayer) ||
                                           MinecraftServer.getServer().isPVPEnabled())) {
             try {

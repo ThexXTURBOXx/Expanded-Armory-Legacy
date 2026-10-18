@@ -5,8 +5,10 @@ import ckathode.weaponmod.item.MeleeCompNone;
 import ckathode.weaponmod.item.MeleeComponent;
 import com.mr208.ExpandedArmory.IWeaponMaterialCheck;
 import java.util.Objects;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import org.jetbrains.annotations.NotNull;
 
 public class ExArmItemFlail extends ItemFlail implements IWeaponMaterialCheck {
 
@@ -26,6 +28,12 @@ public class ExArmItemFlail extends ItemFlail implements IWeaponMaterialCheck {
     @Override
     public int getMaterialID() {
         return materialID;
+    }
+
+    @Override
+    public boolean hitEntity(@NotNull ItemStack itemstack, @NotNull EntityLivingBase entityliving,
+                             @NotNull EntityLivingBase attacker) {
+        return super.hitEntity(itemstack, entityliving, attacker);
     }
 
     @Override

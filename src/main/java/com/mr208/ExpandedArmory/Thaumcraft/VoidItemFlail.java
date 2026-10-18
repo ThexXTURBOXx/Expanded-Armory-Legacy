@@ -37,7 +37,7 @@ public class VoidItemFlail extends ThaumicItemFlail implements IWarpingGear {
     }
 
     @Override
-    public boolean hitEntity(@NotNull ItemStack weapon, EntityLivingBase victim, @NotNull EntityLivingBase attacker) {
+    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim, @NotNull EntityLivingBase attacker) {
         if (!victim.worldObj.isRemote && (!(victim instanceof EntityPlayer) || !(attacker instanceof EntityPlayer) ||
                                           MinecraftServer.getServer().isPVPEnabled())) {
             try {
