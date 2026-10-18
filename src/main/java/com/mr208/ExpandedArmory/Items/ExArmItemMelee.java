@@ -1,5 +1,7 @@
 package com.mr208.ExpandedArmory.Items;
 
+import ckathode.weaponmod.entity.projectile.EntityMaterialProjectile;
+import ckathode.weaponmod.item.ItemHitEffect;
 import ckathode.weaponmod.item.ItemMelee;
 import ckathode.weaponmod.item.MeleeComponent;
 import com.mr208.ExpandedArmory.Botania.ManaHelper;
@@ -18,6 +20,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
@@ -28,7 +31,7 @@ import vazkii.botania.api.mana.ManaItemHandler;
 
 @Optional.InterfaceList(
         value = {@Optional.Interface(iface = "vazkii.botania.api.mana.IManaUsingItem", modid = "botania")})
-public class ExArmItemMelee extends ItemMelee implements IWeaponMaterialCheck, IManaUsingItem {
+public class ExArmItemMelee extends ItemMelee implements ItemHitEffect, IWeaponMaterialCheck, IManaUsingItem {
 
     private static final int MANA_PER_DMG = 51;
     private final int materialID;
@@ -70,9 +73,8 @@ public class ExArmItemMelee extends ItemMelee implements IWeaponMaterialCheck, I
         }
     }
 
-    @Override
-    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
-                             @NotNull EntityLivingBase attacker) {
+    public void applyEntityEffects(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
+                                   @NotNull EntityLivingBase attacker) {
         if ("ingotVoid".equals(repairMaterial)) {
             if (!victim.worldObj.isRemote && (!(victim instanceof EntityPlayer) || !(attacker instanceof EntityPlayer) ||
                                               MinecraftServer.getServer().isPVPEnabled())) {
@@ -85,8 +87,27 @@ public class ExArmItemMelee extends ItemMelee implements IWeaponMaterialCheck, I
         if ("ingotManasteel".equals(repairMaterial)) {
             if (usesMana(weapon)) ManaHelper.damageItem(weapon, 1, attacker, MANA_PER_DMG);
         }
+    }
 
+    @Override
+    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
+                             @NotNull EntityLivingBase attacker) {
+        applyEntityEffects(weapon, victim, attacker);
         return super.hitEntity(weapon, victim, attacker);
+    }
+
+    @Override
+    public void onHitEntity(EntityMaterialProjectile entity, MovingObjectPosition mop) {
+        ItemStack weapon = entity.getWeapon();
+        Entity victim = mop.entityHit;
+        Entity attacker = entity.getThrower();
+        if (victim instanceof EntityLivingBase && attacker instanceof EntityLivingBase) {
+            applyEntityEffects(weapon, (EntityLivingBase) victim, (EntityLivingBase) attacker);
+        }
+    }
+
+    @Override
+    public void onHitBlock(EntityMaterialProjectile entity, MovingObjectPosition mop) {
     }
 
     @Override

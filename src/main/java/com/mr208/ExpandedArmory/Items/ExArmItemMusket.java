@@ -27,10 +27,15 @@ public class ExArmItemMusket extends ItemMusket implements IWeaponMaterialCheck 
         return materialID;
     }
 
+    public void applyEntityEffects(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
+                                   @NotNull EntityLivingBase attacker) {
+    }
+
     @Override
-    public boolean hitEntity(@NotNull ItemStack itemstack, @NotNull EntityLivingBase entityliving,
+    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
                              @NotNull EntityLivingBase attacker) {
-        return super.hitEntity(itemstack, entityliving, attacker);
+        applyEntityEffects(weapon, victim, attacker);
+        return super.hitEntity(weapon, victim, attacker);
     }
 
     @Override
