@@ -96,6 +96,7 @@ dependencies {
         exclude(group = "codechicken")
     }
     modApi("curse.maven:balkons-weaponmod-legacy-1033985:$bwm_version_curse")
+    api("curse.maven:angelica-988067:9252478")
     modApi("curse.maven:applied-energistics-2-223794:2296430")
     modApi("curse.maven:botania-225643:2283837")
     modApi("curse.maven:railcraft-51195:2458987")
