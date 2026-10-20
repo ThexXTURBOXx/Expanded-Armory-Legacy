@@ -92,7 +92,7 @@ dependencies {
     minecraft("com.mojang:minecraft:$minecraft_version")
     mappings("net.minecraftforge:forge:$forge_version:userdev")
     forgeLegacy("net.minecraftforge:forge:$forge_version")
-    shadowImpl("com.github.makamys:MCLib:0.3.7.8") {
+    shadowImpl("com.github.makamys:MCLib:0.4") {
         exclude(group = "codechicken")
     }
     modApi("curse.maven:balkons-weaponmod-legacy-1033985:$bwm_version_curse")
