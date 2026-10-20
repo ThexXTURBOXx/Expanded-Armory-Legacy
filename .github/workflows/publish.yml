@@ -17,17 +17,19 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - name: Set up required JDKs
+        uses: actions/setup-java@v6
         with:
-          java-version: '21'
+          java-version: |
+            8
+            21
           distribution: 'temurin'
           cache: 'gradle'
 
       - name: crowdin action
-        uses: crowdin/github-action@v2
+        uses: crowdin/github-action@v3
         with:
           push_sources: false
           upload_sources: false
@@ -71,6 +73,7 @@ jobs:
           changelog: |
             Full changelog can be found on [GitHub](https://github.com/ThexXTURBOXx/Expanded-Armory-Legacy/releases)
           loaders: forge
+          environment: client | server
           game-versions: 1.7.10
           java: 8
           dependencies: |
