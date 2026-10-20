@@ -1,6 +1,7 @@
 package com.mr208.ExpandedArmory.Items;
 
 
+import ckathode.weaponmod.BalkonsWeaponMod;
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
 import com.mr208.ExpandedArmory.Railcraft.RailcraftIntegration;
@@ -8,10 +9,13 @@ import com.mr208.ExpandedArmory.RegisterItems;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
+import ganymedes01.etfuturum.recipes.SmithingTableRecipes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
+import org.jetbrains.annotations.Nullable;
 
 public class GenericIntegration {
 
@@ -54,14 +58,64 @@ public class GenericIntegration {
     public static void initNetherite() {
         Item.ToolMaterial netheriteMaterial = getNetheriteMaterial();
         MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(netheriteMaterial, 0x4d4d4dFF));
-        if (netheriteMaterial.customCraftingMaterial == null) netheriteMaterial.setRepairItem(new ItemStack(ingotNetherite, 1, 0));
+        if (netheriteMaterial.customCraftingMaterial == null)
+            netheriteMaterial.setRepairItem(new ItemStack(ingotNetherite, 1, 0));
         netheriteWeapons = RegisterItems.registerRegularWeapon("netherite", netheriteMaterial, "ingotNetherite");
-        RegisterItems.createWeaponRecipes(netheriteWeapons, "stickWood", "ingotNetherite"); // TODO
+        createNetheriteRecipes(netheriteWeapons, null, "ingotNetherite");
 
         // Fix for NetheritePlus+
         if (Loader.isModLoaded("netheriteplus"))
             for (ItemStack is : OreDictionary.getOres("NetheriteIngot"))
                 OreDictionary.registerOre("ingotNetherite", is);
+    }
+
+    private static void createNetheriteRecipes(WeaponCollection weapons, @Nullable Object templateItem,
+                                               Object netheriteItem) {
+        // Battleaxe
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && weapons.battleaxe != null)
+            createNetheriteRecipe(weapons.battleaxe, templateItem, netheriteItem, BalkonsWeaponMod.battleaxeDiamond);
+        // Boomerang
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang") && weapons.boomerang != null)
+            createNetheriteRecipe(weapons.boomerang, templateItem, netheriteItem, BalkonsWeaponMod.boomerangDiamond);
+        // Flail
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail") && weapons.flail != null)
+            createNetheriteRecipe(weapons.flail, templateItem, netheriteItem, BalkonsWeaponMod.flailDiamond);
+        // Halberd
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd") && weapons.halberd != null)
+            createNetheriteRecipe(weapons.halberd, templateItem, netheriteItem, BalkonsWeaponMod.halberdDiamond);
+        // Katana
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana") && weapons.katana != null)
+            createNetheriteRecipe(weapons.katana, templateItem, netheriteItem, BalkonsWeaponMod.katanaDiamond);
+        // Knife
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife") && weapons.knife != null) {
+            createNetheriteRecipe(weapons.knife, templateItem, netheriteItem, BalkonsWeaponMod.knifeDiamond);
+            // Musket with Bayonet
+            if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket") && weapons.musketWithBayonet != null)
+                GameRegistry.addShapelessRecipe(new ItemStack(weapons.musketWithBayonet),
+                        weapons.knife, BalkonsWeaponMod.musket);
+        }
+        // Spear
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear") && weapons.spear != null)
+            createNetheriteRecipe(weapons.spear, templateItem, netheriteItem, BalkonsWeaponMod.spearDiamond);
+        // Warhammer
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer") && weapons.warhammer != null)
+            createNetheriteRecipe(weapons.warhammer, templateItem, netheriteItem, BalkonsWeaponMod.warhammerDiamond);
+    }
+
+    private static void createNetheriteRecipe(Item result, @Nullable Object templateItem,
+                                              Object netheriteItem, Item weaponItem) {
+        if (Loader.isModLoaded("etfuturum")) {
+            SmithingTableRecipes.getInstance().addRecipe(new ItemStack(result),
+                    netheriteItem, new ItemStack(weaponItem, 1, OreDictionary.WILDCARD_VALUE));
+        } else {
+            if (templateItem != null) {
+                GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(result),
+                        templateItem, netheriteItem, new ItemStack(weaponItem)));
+            } else {
+                GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(result),
+                        netheriteItem, new ItemStack(weaponItem)));
+            }
+        }
     }
 
 
