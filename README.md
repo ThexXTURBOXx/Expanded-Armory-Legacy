@@ -64,14 +64,13 @@ a [fork](https://github.com/ThexXTURBOXx/Expanded-Armory-Legacy/fork) of my repo
 and [open a PR](https://github.com/ThexXTURBOXx/Expanded-Armory-Legacy/compare/1.7.10...Sunconure11:ExpandedArmory:master)!  
 **Make sure to target my repository, not the upstream (original) Expanded Armory repository!**
 
-<!--TODO
 ### Translation
 
 This project uses [Crowdin](https://crowdin.com/project/balkons-weaponmod-legacy)!  
 If you want to translate the mod, feel free to change one of the existing languages there!  
 If you want to translate the mod to another language that I have not yet added there,
-please [open an issue](https://github.com/ThexXTURBOXx/Balkons-WeaponMod-Legacy/issues/new) to ask me to add it there
-first.-->
+please [open an issue](https://github.com/ThexXTURBOXx/Expanded-Armory-Legacy/issues/new) to ask me to add it there
+first.
 
 ### Bug Reports and Feature Requests
 
