@@ -1,10 +1,10 @@
 package com.mr208.ExpandedArmory.SimpleOres;
 
-import alexndr.plugins.SimpleOres.SimpleOres;
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
 import com.mr208.ExpandedArmory.ExArmConfig;
 import com.mr208.ExpandedArmory.RegisterItems;
+import com.mr208.ExpandedArmory.Util.AccessHelper;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -14,13 +14,28 @@ import net.minecraft.item.ItemStack;
 public class SimpleOreIntegration {
 
     public static WeaponCollection adamantiumWeapons;
+    public static Item.ToolMaterial adamantium;
+
     public static WeaponCollection onyxWeapons;
+    public static Item.ToolMaterial onyx;
+
     public static WeaponCollection thyriumWeapons;
+    public static Item.ToolMaterial thyrium;
+
     public static WeaponCollection sinisiteWeapons;
+    public static Item.ToolMaterial sinisite;
+
     public static WeaponCollection malachiteWeapons;
+    public static Item.ToolMaterial malachite;
+
     public static WeaponCollection ashstoneWeapons;
+    public static Item.ToolMaterial ashstone;
+
     public static WeaponCollection dragonstoneWeapons;
+    public static Item.ToolMaterial dragonstone;
+
     public static WeaponCollection argoniteWeapons;
+    public static Item.ToolMaterial argonite;
 
     public static void initSimpleMods() {
         if (Loader.isModLoaded("simpleores")) {
@@ -42,114 +57,130 @@ public class SimpleOreIntegration {
     }
 
     public static void initAdamantium() {
-        Item.ToolMaterial adamantiumMaterial = SimpleOres.toolAdamantium;
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(adamantiumMaterial, 0x158020FF));
+        adamantium = AccessHelper.getMaterialSafely("ADAMANTIUM");
+        if (adamantium == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(adamantium, 0x158020FF));
 
         Item ingotAdamantium = GameRegistry.findItem("simpleores", "adamantium_ingot");
 
-        if (adamantiumMaterial.getRepairItemStack() == null) {
-            adamantiumMaterial.setRepairItem(new ItemStack(ingotAdamantium));
+        if (adamantium.getRepairItemStack() == null) {
+            adamantium.setRepairItem(new ItemStack(ingotAdamantium));
         }
 
-        adamantiumWeapons = RegisterItems.registerRegularWeapon("adamantium", adamantiumMaterial, "ingotAdamantium");
+        adamantiumWeapons = RegisterItems.registerRegularWeapon("adamantium", adamantium, "ingotAdamantium");
         RegisterItems.createWeaponRecipes(adamantiumWeapons, "stickWood", "ingotAdamantium");
     }
 
     public static void initOnyx() {
-        Item.ToolMaterial onyxMaterial = SimpleOres.toolOnyx;
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(onyxMaterial, 0x363636FF));
+        onyx = AccessHelper.getMaterialSafely("ONYX");
+        if (onyx == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(onyx, 0x363636FF));
 
         Item ingotOnyx = GameRegistry.findItem("simpleores", "onyx_gem");
 
-        if (onyxMaterial.getRepairItemStack() == null) {
-            onyxMaterial.setRepairItem(new ItemStack(ingotOnyx));
+        if (onyx.getRepairItemStack() == null) {
+            onyx.setRepairItem(new ItemStack(ingotOnyx));
         }
 
-        onyxWeapons = RegisterItems.registerRegularWeapon("onyx", onyxMaterial, "gemOnyx");
+        onyxWeapons = RegisterItems.registerRegularWeapon("onyx", onyx, "gemOnyx");
         RegisterItems.createWeaponRecipes(onyxWeapons, "stickWood", "gemOnyx");
     }
 
     public static void initThyrium() {
-        Item.ToolMaterial thyriumMaterial = Item.ToolMaterial.valueOf("THYRIUM");
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(thyriumMaterial, 0x64d6b7FF));
+        thyrium = AccessHelper.getMaterialSafely("THYRIUM");
+        if (thyrium == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(thyrium, 0x64d6b7FF));
 
         Item ingotThyrium = GameRegistry.findItem("fusion", "thyrium_ingot");
 
-        if (thyriumMaterial.getRepairItemStack() == null) {
-            thyriumMaterial.setRepairItem(new ItemStack(ingotThyrium));
+        if (thyrium.getRepairItemStack() == null) {
+            thyrium.setRepairItem(new ItemStack(ingotThyrium));
         }
 
-        thyriumWeapons = RegisterItems.registerRegularWeapon("thyrium", thyriumMaterial, "ingotThyrium");
+        thyriumWeapons = RegisterItems.registerRegularWeapon("thyrium", thyrium, "ingotThyrium");
         RegisterItems.createWeaponRecipes(thyriumWeapons, "stickWood", "ingotThyrium");
     }
 
     public static void initSinisite() {
-        Item.ToolMaterial sinisiteMaterial = Item.ToolMaterial.valueOf("SINISITE");
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(sinisiteMaterial, 0x171770FF));
+        sinisite = AccessHelper.getMaterialSafely("SINISITE");
+        if (sinisite == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(sinisite, 0x171770FF));
 
         Item ingotSinisite = GameRegistry.findItem("fusion", "sinisite_ingot");
 
-        if (sinisiteMaterial.getRepairItemStack() == null) {
-            sinisiteMaterial.setRepairItem(new ItemStack(ingotSinisite));
+        if (sinisite.getRepairItemStack() == null) {
+            sinisite.setRepairItem(new ItemStack(ingotSinisite));
         }
 
-        sinisiteWeapons = RegisterItems.registerRegularWeapon("sinisite", sinisiteMaterial, "ingotSinisite");
+        sinisiteWeapons = RegisterItems.registerRegularWeapon("sinisite", sinisite, "ingotSinisite");
         RegisterItems.createWeaponRecipes(sinisiteWeapons, "stickWood", "ingotSinisite");
     }
 
     public static void initMalachite() {
-        Item.ToolMaterial malachiteMaterial = Item.ToolMaterial.valueOf("MALACHITE");
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(malachiteMaterial, 0x08ba5cFF));
+        malachite = AccessHelper.getMaterialSafely("MALACHITE");
+        if (malachite == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(malachite, 0x08ba5cFF));
 
         Item ingotMalachite = GameRegistry.findItem("netherrocks", "malachite_ingot");
 
-        if (malachiteMaterial.getRepairItemStack() == null) {
-            malachiteMaterial.setRepairItem(new ItemStack(ingotMalachite));
+        if (malachite.getRepairItemStack() == null) {
+            malachite.setRepairItem(new ItemStack(ingotMalachite));
         }
 
-        malachiteWeapons = RegisterItems.registerRegularWeapon("malachite", malachiteMaterial, "ingotMalachite");
+        malachiteWeapons = RegisterItems.registerRegularWeapon("malachite", malachite, "ingotMalachite");
         RegisterItems.createWeaponRecipes(malachiteWeapons, "stickWood", "ingotMalachite");
     }
 
     public static void initAshstone() {
-        Item.ToolMaterial ashstoneMaterial = Item.ToolMaterial.valueOf("ASHSTONE");
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(ashstoneMaterial, 0x7c7c7cFF));
+        ashstone = AccessHelper.getMaterialSafely("ASHSTONE");
+        if (ashstone == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(ashstone, 0x7c7c7cFF));
 
         Item ingotAshstone = GameRegistry.findItem("netherrocks", "ashstone_gem");
 
-        if (ashstoneMaterial.getRepairItemStack() == null) {
-            ashstoneMaterial.setRepairItem(new ItemStack(ingotAshstone));
+        if (ashstone.getRepairItemStack() == null) {
+            ashstone.setRepairItem(new ItemStack(ingotAshstone));
         }
 
-        ashstoneWeapons = RegisterItems.registerRegularWeapon("ashstone", ashstoneMaterial, "gemAshstone");
+        ashstoneWeapons = RegisterItems.registerRegularWeapon("ashstone", ashstone, "gemAshstone");
         RegisterItems.createWeaponRecipes(ashstoneWeapons, "stickWood", "gemAshstone");
     }
 
     public static void initDragonstone() {
-        Item.ToolMaterial dragonstoneMaterial = Item.ToolMaterial.valueOf("DRAGONSTONE");
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(dragonstoneMaterial, 0x661714FF));
+        dragonstone = AccessHelper.getMaterialSafely("DRAGONSTONE");
+        if (dragonstone == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(dragonstone, 0x661714FF));
 
         Item ingotDragonstone = GameRegistry.findItem("netherrocks", "dragonstone_gem");
 
-        if (dragonstoneMaterial.getRepairItemStack() == null) {
-            dragonstoneMaterial.setRepairItem(new ItemStack(ingotDragonstone));
+        if (dragonstone.getRepairItemStack() == null) {
+            dragonstone.setRepairItem(new ItemStack(ingotDragonstone));
         }
 
-        dragonstoneWeapons = RegisterItems.registerRegularWeapon("dragonstone", dragonstoneMaterial, "gemDragonstone");
+        dragonstoneWeapons = RegisterItems.registerRegularWeapon("dragonstone", dragonstone, "gemDragonstone");
         RegisterItems.createWeaponRecipes(dragonstoneWeapons, "stickWood", "gemDragonstone");
     }
 
     public static void initArgonite() {
-        Item.ToolMaterial argoniteMaterial = Item.ToolMaterial.valueOf("ARGONITE");
-        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(argoniteMaterial, 0x1b0044FF));
+        argonite = AccessHelper.getMaterialSafely("ARGONITE");
+        if (argonite == null) return;
+
+        MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(argonite, 0x1b0044FF));
 
         Item ingotArgonite = GameRegistry.findItem("netherrocks", "argonite_ingot");
 
-        if (argoniteMaterial.getRepairItemStack() == null) {
-            argoniteMaterial.setRepairItem(new ItemStack(ingotArgonite));
+        if (argonite.getRepairItemStack() == null) {
+            argonite.setRepairItem(new ItemStack(ingotArgonite));
         }
 
-        argoniteWeapons = RegisterItems.registerRegularWeapon("argonite", argoniteMaterial, "ingotArgonite");
+        argoniteWeapons = RegisterItems.registerRegularWeapon("argonite", argonite, "ingotArgonite");
         RegisterItems.createWeaponRecipes(argoniteWeapons, "stickWood", "ingotArgonite");
     }
 

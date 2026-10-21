@@ -17,6 +17,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
+import org.jetbrains.annotations.NotNull;
 
 import static com.mr208.ExpandedArmory.ExArmRef.MOD_ID;
 
@@ -70,7 +71,8 @@ public class RegisterItems {
                 battleaxe, boomerang, flail, halberd, katana, knife, musketWithBayonet, spear, warhammer);
     }
 
-    public static void createWeaponRecipes(WeaponCollection weapons, Object stickItem, Object materialItem) {
+    public static void createWeaponRecipes(@NotNull WeaponCollection weapons,
+                                           @NotNull Object stickItem, @NotNull Object materialItem) {
         // Battleaxe
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && weapons.battleaxe != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.battleaxe), "###", "#X#", " X ",

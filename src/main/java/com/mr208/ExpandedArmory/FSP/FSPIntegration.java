@@ -5,6 +5,7 @@ import com.mr208.ExpandedArmory.CustomMaterials;
 import com.mr208.ExpandedArmory.ExArmConfig;
 import com.mr208.ExpandedArmory.Items.ItemIngot;
 import com.mr208.ExpandedArmory.RegisterItems;
+import com.mr208.ExpandedArmory.Util.AccessHelper;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.item.Item;
@@ -32,7 +33,9 @@ public class FSPIntegration {
     }
 
     private static void initBrass() {
-        brass = Item.ToolMaterial.valueOf("BRASS");
+        brass = AccessHelper.getMaterialSafely("BRASS");
+        if (brass == null) return;
+
         MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(brass, 0xECDB42FF));
         if (brass.getRepairItemStack() == null) brass.setRepairItem(new ItemStack(ingotBrass));
         brassWeapons = RegisterItems.registerRegularWeapon("brass", brass, "ingotBrass");
@@ -40,9 +43,11 @@ public class FSPIntegration {
     }
 
     private static void initGilded() {
+        gildedIron = AccessHelper.getMaterialSafely("GILDEDGOLD");
+        if (gildedIron == null) return;
+
         Item ingotFSP = GameRegistry.findItem("Steamcraft", "steamcraftIngot");
         if (ingotFSP != null) OreDictionary.registerOre("ingotGildedIron", new ItemStack(ingotFSP, 1, 3));
-        gildedIron = Item.ToolMaterial.valueOf("GILDEDGOLD");
         MaterialRegistry.registerCustomProjectileMaterial(new CustomMaterials(gildedIron, 0xFFF068FF));
         if (gildedIron.getRepairItemStack() == null) gildedIron.setRepairItem(new ItemStack(ingotGilded));
         gildedWeapons = RegisterItems.registerRegularWeapon("gildediron", gildedIron, "ingotGildedIron");

@@ -6,6 +6,7 @@ import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
 import com.mr208.ExpandedArmory.Railcraft.RailcraftIntegration;
 import com.mr208.ExpandedArmory.RegisterItems;
+import com.mr208.ExpandedArmory.Util.AccessHelper;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -15,6 +16,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class GenericIntegration {
@@ -69,8 +71,8 @@ public class GenericIntegration {
                 OreDictionary.registerOre("ingotNetherite", is);
     }
 
-    private static void createNetheriteRecipes(WeaponCollection weapons, @Nullable Object templateItem,
-                                               Object netheriteItem) {
+    private static void createNetheriteRecipes(@NotNull WeaponCollection weapons,
+                                               @Nullable Object templateItem, @NotNull Object netheriteItem) {
         // Battleaxe
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && weapons.battleaxe != null)
             createNetheriteRecipe(weapons.battleaxe, templateItem, netheriteItem, BalkonsWeaponMod.battleaxeDiamond);
@@ -104,7 +106,8 @@ public class GenericIntegration {
 
     private static void createNetheriteRecipe(Item result, @Nullable Object templateItem,
                                               Object netheriteItem, Item weaponItem) {
-        if (Loader.isModLoaded("etfuturum")) {
+        if (Loader.isModLoaded("etfuturum") &&
+            AccessHelper.getClass("ganymedes01.etfuturum.recipes.SmithingTableRecipes") != null) {
             SmithingTableRecipes.getInstance().addRecipe(new ItemStack(result),
                     netheriteItem, new ItemStack(weaponItem, 1, OreDictionary.WILDCARD_VALUE));
         } else {
@@ -120,20 +123,20 @@ public class GenericIntegration {
 
 
     private static Item.ToolMaterial getBronzeMaterial() {
-        if (Loader.isModLoaded("fusion")) return Item.ToolMaterial.valueOf("BRONZE");
-        if (Loader.isModLoaded("ThermalFoundation")) return Item.ToolMaterial.valueOf("TF:BRONZE");
+        Item.ToolMaterial material = AccessHelper.getMaterialSafely("BRONZE", "TF:BRONZE");
+        if (material != null) return material;
         return EnumHelper.addToolMaterial("EA|BRONZE", 2, 500, 6f, 2f, 15);
     }
 
     private static Item.ToolMaterial getSteelMaterial() {
-        if (Loader.isModLoaded("fusion")) return Item.ToolMaterial.valueOf("STEEL");
-        if (Loader.isModLoaded("Railcraft")) return Item.ToolMaterial.valueOf("RAILCRAFT_STEEL");
+        Item.ToolMaterial material = AccessHelper.getMaterialSafely("STEEL", "RAILCRAFT_STEEL");
+        if (material != null) return material;
         return EnumHelper.addToolMaterial("EA|STEEL", 2, 500, 7f, 2f, 9);
     }
 
     private static Item.ToolMaterial getNetheriteMaterial() {
-        if (Loader.isModLoaded("etfuturum")) return Item.ToolMaterial.valueOf("Netherite_Tool");
-        if (Loader.isModLoaded("netheriteplus")) return Item.ToolMaterial.valueOf("netheriteToolMaterial");
+        Item.ToolMaterial material = AccessHelper.getMaterialSafely("Netherite_Tool", "netheriteToolMaterial");
+        if (material != null) return material;
         return EnumHelper.addToolMaterial("EA|NETHERITE", 4, 2031, 9f, 4f, 15);
     }
 
