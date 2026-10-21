@@ -7,7 +7,7 @@ import thaumcraft.api.IRepairable;
 public class ThaumicItemFlail extends ExArmItemFlail implements IRepairable {
 
     public ThaumicItemFlail(String modId, String id, ToolMaterial toolMaterial, String repairMaterial) {
-        this(modId, id, toolMaterial, repairMaterial, EnumRarity.common);
+        this(modId, id, toolMaterial, repairMaterial, EnumRarity.uncommon);
     }
 
     public ThaumicItemFlail(String modId, String id, ToolMaterial toolMaterial, String repairMaterial,

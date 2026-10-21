@@ -8,7 +8,7 @@ import thaumcraft.api.IRepairable;
 public class ThaumicItemMelee extends ExArmItemMelee implements IRepairable {
 
     public ThaumicItemMelee(String modId, String id, MeleeComponent meleeComponent, String repairMaterial) {
-        this(modId, id, meleeComponent, repairMaterial, EnumRarity.common);
+        this(modId, id, meleeComponent, repairMaterial, EnumRarity.uncommon);
     }
 
     public ThaumicItemMelee(String modId, String id, MeleeComponent meleeComponent, String repairMaterial,

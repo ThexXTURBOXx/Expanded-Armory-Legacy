@@ -1,6 +1,5 @@
 package com.mr208.ExpandedArmory;
 
-
 import ckathode.weaponmod.BalkonsWeaponMod;
 import ckathode.weaponmod.item.MeleeCompBattleaxe;
 import ckathode.weaponmod.item.MeleeCompBoomerang;
@@ -12,6 +11,9 @@ import ckathode.weaponmod.item.MeleeComponent;
 import com.mr208.ExpandedArmory.Items.ExArmItemFlail;
 import com.mr208.ExpandedArmory.Items.ExArmItemMelee;
 import com.mr208.ExpandedArmory.Items.ExArmItemMusket;
+import com.mr208.ExpandedArmory.WeaponBuilder.FlailWeaponFactory;
+import com.mr208.ExpandedArmory.WeaponBuilder.MeleeWeaponFactory;
+import com.mr208.ExpandedArmory.WeaponBuilder.MusketWeaponFactory;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -20,7 +22,6 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import org.jetbrains.annotations.NotNull;
 
 import static com.mr208.ExpandedArmory.ExArmRef.MOD_ID;
-
 
 public class RegisterItems {
 
@@ -31,42 +32,86 @@ public class RegisterItems {
 
     public static WeaponCollection registerRegularWeapon(String modId, String itemName,
                                                          Item.ToolMaterial material, String repairItem) {
+        return registerCustomWeapon(modId, itemName, material, repairItem,
+                ExArmItemMelee::new,
+                ExArmItemFlail::new,
+                ExArmItemMusket::new);
+    }
+
+    public static WeaponCollection registerCustomWeapon(String itemName, Item.ToolMaterial material, String repairItem,
+                                                        MeleeWeaponFactory meleeFactory,
+                                                        FlailWeaponFactory flailFactory,
+                                                        MusketWeaponFactory musketFactory) {
+        return registerCustomWeapon(MOD_ID, itemName, material, repairItem, meleeFactory, flailFactory, musketFactory);
+    }
+
+    public static WeaponCollection registerCustomWeapon(String modId, String itemName,
+                                                        Item.ToolMaterial material, String repairItem,
+                                                        MeleeWeaponFactory meleeFactory,
+                                                        FlailWeaponFactory flailFactory,
+                                                        MusketWeaponFactory musketFactory) {
         Item battleaxe = null, boomerang = null, flail = null, halberd = null, katana = null, knife = null,
                 musketWithBayonet = null, spear = null, warhammer = null;
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe"))
-            battleaxe = new ExArmItemMelee(modId, "battleaxe." + itemName, new MeleeCompBattleaxe(material),
-                    repairItem).setTextureName(modId + ":" + itemName + "/battleaxe." + itemName);
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang"))
-            boomerang = new ExArmItemMelee(modId, "boomerang." + itemName, new MeleeCompBoomerang(material), repairItem)
-                    .setTextureName(modId + ":" + itemName + "/boomerang." + itemName);
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail"))
-            flail = new ExArmItemFlail(modId, "flail." + itemName, material, repairItem)
-                    .setTextureName(modId + ":" + itemName + "/flail." + itemName);
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd")) {
-            halberd = new ExArmItemMelee(modId, "halberd." + itemName, new MeleeCompHalberd(material), repairItem)
-                    .setTextureName(modId + ":" + itemName + "/halberd." + itemName);
-            ExpandedArmory.proxy.registerLongWeapon(halberd);
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && meleeFactory != null) {
+            battleaxe = meleeFactory.create(modId, "battleaxe." + itemName,
+                    new MeleeCompBattleaxe(material), repairItem);
+            if (battleaxe != null) battleaxe.setTextureName(modId + ":" + itemName + "/battleaxe." + itemName);
         }
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana"))
-            katana = new ExArmItemMelee(modId, "katana." + itemName,
-                    new MeleeComponent(MeleeComponent.MeleeSpecs.KATANA, material), repairItem)
-                    .setTextureName(modId + ":" + itemName + "/katana." + itemName);
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife")) {
-            knife = new ExArmItemMelee(modId, "knife." + itemName, new MeleeCompKnife(material), repairItem)
-                    .setTextureName(modId + ":" + itemName + "/knife." + itemName);
-            if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket"))
-                musketWithBayonet = new ExArmItemMusket(modId, "musketbayonet." + itemName,
-                        new MeleeCompKnife(material), knife, repairItem)
-                        .setTextureName(modId + ":" + itemName + "/musketbayonet." + itemName);
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang") && meleeFactory != null) {
+            boomerang = meleeFactory.create(modId, "boomerang." + itemName,
+                    new MeleeCompBoomerang(material), repairItem);
+            if (boomerang != null) boomerang.setTextureName(modId + ":" + itemName + "/boomerang." + itemName);
         }
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear")) {
-            spear = new ExArmItemMelee(modId, "spear." + itemName, new MeleeCompSpear(material), repairItem)
-                    .setTextureName(modId + ":" + itemName + "/spear." + itemName);
-            ExpandedArmory.proxy.registerLongWeapon(spear);
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail") && flailFactory != null) {
+            flail = flailFactory.create(modId, "flail." + itemName, material, repairItem);
+            if (flail != null) flail.setTextureName(modId + ":" + itemName + "/flail." + itemName);
         }
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer"))
-            warhammer = new ExArmItemMelee(modId, "warhammer." + itemName, new MeleeCompWarhammer(material), repairItem)
-                    .setTextureName(modId + ":" + itemName + "/warhammer." + itemName);
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd") && meleeFactory != null) {
+            halberd = meleeFactory.create(modId, "halberd." + itemName, new MeleeCompHalberd(material), repairItem);
+            if (halberd != null) {
+                halberd.setTextureName(modId + ":" + itemName + "/halberd." + itemName);
+                ExpandedArmory.proxy.registerLongWeapon(halberd);
+            }
+        }
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana") && meleeFactory != null) {
+            katana = meleeFactory.create(modId, "katana." + itemName,
+                    new MeleeComponent(MeleeComponent.MeleeSpecs.KATANA, material), repairItem);
+            if (katana != null) katana.setTextureName(modId + ":" + itemName + "/katana." + itemName);
+        }
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife") && meleeFactory != null) {
+            knife = meleeFactory.create(modId, "knife." + itemName, new MeleeCompKnife(material), repairItem);
+            if (knife != null) {
+                knife.setTextureName(modId + ":" + itemName + "/knife." + itemName);
+
+                if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket") && musketFactory != null) {
+                    musketWithBayonet = musketFactory.create(modId, "musketbayonet." + itemName,
+                            new MeleeCompKnife(material), knife, repairItem);
+                    if (musketWithBayonet != null)
+                        musketWithBayonet.setTextureName(modId + ":" + itemName + "/musketbayonet." + itemName);
+                }
+            }
+        }
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear") && meleeFactory != null) {
+            spear = meleeFactory.create(modId, "spear." + itemName, new MeleeCompSpear(material), repairItem);
+            if (spear != null) {
+                spear.setTextureName(modId + ":" + itemName + "/spear." + itemName);
+                ExpandedArmory.proxy.registerLongWeapon(spear);
+            }
+        }
+
+        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer") && meleeFactory != null) {
+            warhammer = meleeFactory.create(modId, "warhammer." + itemName,
+                    new MeleeCompWarhammer(material), repairItem);
+            if (warhammer != null) warhammer.setTextureName(modId + ":" + itemName + "/warhammer." + itemName);
+        }
+
         return new WeaponCollection(
                 battleaxe, boomerang, flail, halberd, katana, knife, musketWithBayonet, spear, warhammer);
     }

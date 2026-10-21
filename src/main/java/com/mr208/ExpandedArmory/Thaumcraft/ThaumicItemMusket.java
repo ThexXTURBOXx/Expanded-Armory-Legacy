@@ -10,7 +10,7 @@ public class ThaumicItemMusket extends ExArmItemMusket implements IRepairable {
 
     public ThaumicItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem,
                              String repairMaterial) {
-        this(modId, id, meleeComponent, bayonetItem, repairMaterial, EnumRarity.common);
+        this(modId, id, meleeComponent, bayonetItem, repairMaterial, EnumRarity.uncommon);
     }
 
     public ThaumicItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem,

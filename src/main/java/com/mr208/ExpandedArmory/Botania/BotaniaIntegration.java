@@ -1,18 +1,10 @@
 package com.mr208.ExpandedArmory.Botania;
 
-import ckathode.weaponmod.BalkonsWeaponMod;
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
-import ckathode.weaponmod.item.MeleeCompBattleaxe;
-import ckathode.weaponmod.item.MeleeCompBoomerang;
-import ckathode.weaponmod.item.MeleeCompHalberd;
-import ckathode.weaponmod.item.MeleeCompKnife;
-import ckathode.weaponmod.item.MeleeCompSpear;
-import ckathode.weaponmod.item.MeleeCompWarhammer;
-import ckathode.weaponmod.item.MeleeComponent;
 import com.mr208.ExpandedArmory.CustomMaterials;
 import com.mr208.ExpandedArmory.ExArmConfig;
-import com.mr208.ExpandedArmory.RegisterItems;
 import com.mr208.ExpandedArmory.Util.AccessHelper;
+import com.mr208.ExpandedArmory.WeaponBuilder;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -40,48 +32,12 @@ public class BotaniaIntegration {
         ItemStack manasteelIS = new ItemStack(ModItems.manaResource, 1, 0);
         if (manaSteel.customCraftingMaterial == null)
             manaSteel.setRepairItem(manasteelIS);
-        Item battleaxe = null, boomerang = null, flail = null, halberd = null, katana = null, knife = null,
-                musketWithBayonet = null, spear = null, warhammer = null;
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe"))
-            battleaxe = new BotanicalItemMelee(MOD_ID, "battleaxe.manasteel",
-                    new MeleeCompBattleaxe(manaSteel), "ingotManasteel")
-                    .setTextureName(MOD_ID + ":manasteel/battleaxe.manasteel");
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang"))
-            boomerang = new BotanicalItemMelee(MOD_ID, "boomerang.manasteel",
-                    new MeleeCompBoomerang(manaSteel), "ingotManasteel")
-                    .setTextureName(MOD_ID + ":manasteel/boomerang.manasteel");
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail"))
-            flail = new BotanicalItemFlail(MOD_ID, "flail.manasteel", manaSteel,
-                    "ingotManasteel").setTextureName(MOD_ID + ":manasteel/flail.manasteel");
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd"))
-            halberd = new BotanicalItemMelee(MOD_ID, "halberd.manasteel",
-                    new MeleeCompHalberd(manaSteel), "ingotManasteel")
-                    .setTextureName(MOD_ID + ":manasteel/halberd.manasteel");
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana"))
-            katana = new BotanicalItemMelee(MOD_ID, "katana.manasteel",
-                    new MeleeComponent(MeleeComponent.MeleeSpecs.KATANA, manaSteel),
-                    "ingotManasteel").setTextureName(MOD_ID + ":manasteel/katana.manasteel");
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife")) {
-            knife = new BotanicalItemMelee(MOD_ID, "knife.manasteel",
-                    new MeleeCompKnife(manaSteel), "ingotManasteel")
-                    .setTextureName(MOD_ID + ":manasteel/knife.manasteel");
-            if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket"))
-                musketWithBayonet = new BotanicalItemMusket(MOD_ID, "musketbayonet.manasteel",
-                        new MeleeCompKnife(manaSteel), knife, "ingotManasteel")
-                        .setTextureName(MOD_ID + ":manasteel/musketbayonet.manasteel");
-        }
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear"))
-            spear = new BotanicalItemMelee(MOD_ID, "spear.manasteel",
-                    new MeleeCompSpear(manaSteel), "ingotManasteel")
-                    .setTextureName(MOD_ID + ":manasteel/spear.manasteel");
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer"))
-            warhammer = new BotanicalItemMelee(MOD_ID, "warhammer.manasteel",
-                    new MeleeCompWarhammer(manaSteel), "ingotManasteel")
-                    .setTextureName(MOD_ID + ":manasteel/warhammer.manasteel");
 
-        manasteelWeapons = new WeaponCollection(battleaxe, boomerang, flail, halberd, katana, knife,
-                musketWithBayonet, spear, warhammer);
-        RegisterItems.createWeaponRecipes(manasteelWeapons, "livingwoodTwig", "ingotManasteel");
+        manasteelWeapons = new WeaponBuilder("manasteel", manaSteel, "ingotManasteel")
+                .withMelee(BotanicalItemMelee::new)
+                .withFlail(BotanicalItemFlail::new)
+                .withMusket(BotanicalItemMusket::new)
+                .registerWithRecipes("livingwoodTwig", "ingotManasteel");
 
         if (Loader.isModLoaded("Railcraft")) {
             crowbarManasteel = new BotanicalItemCrowbar(manaSteel, "manasteel",
