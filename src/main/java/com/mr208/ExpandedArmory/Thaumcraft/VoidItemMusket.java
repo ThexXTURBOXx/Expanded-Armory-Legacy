@@ -21,9 +21,14 @@ import thaumcraft.api.IWarpingGear;
 
 public class VoidItemMusket extends ThaumicItemMusket implements IWarpingGear {
 
-    public VoidItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem, EnumRarity rarity,
+    public VoidItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem,
                           String repairMaterial) {
-        super(modId, id, meleeComponent, bayonetItem, rarity, repairMaterial);
+        super(modId, id, meleeComponent, bayonetItem, repairMaterial);
+    }
+
+    public VoidItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem,
+                          String repairMaterial, EnumRarity rarity) {
+        super(modId, id, meleeComponent, bayonetItem, repairMaterial, rarity);
     }
 
     @Override
@@ -40,7 +45,8 @@ public class VoidItemMusket extends ThaumicItemMusket implements IWarpingGear {
     }
 
     @Override
-    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim, @NotNull EntityLivingBase attacker) {
+    public void applyEntityEffects(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
+                                   @NotNull EntityLivingBase attacker) {
         if (!victim.worldObj.isRemote && (!(victim instanceof EntityPlayer) || !(attacker instanceof EntityPlayer) ||
                                           MinecraftServer.getServer().isPVPEnabled())) {
             try {
@@ -48,7 +54,6 @@ public class VoidItemMusket extends ThaumicItemMusket implements IWarpingGear {
             } catch (Exception ignored) {
             }
         }
-        return super.hitEntity(weapon, victim, attacker);
     }
 
     @Override

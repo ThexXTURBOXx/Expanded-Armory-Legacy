@@ -11,7 +11,6 @@ import ckathode.weaponmod.item.MeleeCompWarhammer;
 import ckathode.weaponmod.item.MeleeComponent;
 import com.mr208.ExpandedArmory.CustomMaterials;
 import com.mr208.ExpandedArmory.ExArmConfig;
-import com.mr208.ExpandedArmory.Items.ExArmItemMelee;
 import com.mr208.ExpandedArmory.RegisterItems;
 import com.mr208.ExpandedArmory.Util.AccessHelper;
 import com.mr208.ExpandedArmory.WeaponCollection;
@@ -44,26 +43,26 @@ public class BotaniaIntegration {
         Item battleaxe = null, boomerang = null, flail = null, halberd = null, katana = null, knife = null,
                 musketWithBayonet = null, spear = null, warhammer = null;
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe"))
-            battleaxe = new ExArmItemMelee(MOD_ID, "battleaxe.manasteel",
+            battleaxe = new BotanicalItemMelee(MOD_ID, "battleaxe.manasteel",
                     new MeleeCompBattleaxe(manaSteel), "ingotManasteel")
                     .setTextureName(MOD_ID + ":manasteel/battleaxe.manasteel");
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang"))
-            boomerang = new ExArmItemMelee(MOD_ID, "boomerang.manasteel",
+            boomerang = new BotanicalItemMelee(MOD_ID, "boomerang.manasteel",
                     new MeleeCompBoomerang(manaSteel), "ingotManasteel")
                     .setTextureName(MOD_ID + ":manasteel/boomerang.manasteel");
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail"))
             flail = new BotanicalItemFlail(MOD_ID, "flail.manasteel", manaSteel,
                     "ingotManasteel").setTextureName(MOD_ID + ":manasteel/flail.manasteel");
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd"))
-            halberd = new ExArmItemMelee(MOD_ID, "halberd.manasteel",
+            halberd = new BotanicalItemMelee(MOD_ID, "halberd.manasteel",
                     new MeleeCompHalberd(manaSteel), "ingotManasteel")
                     .setTextureName(MOD_ID + ":manasteel/halberd.manasteel");
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana"))
-            katana = new ExArmItemMelee(MOD_ID, "katana.manasteel",
+            katana = new BotanicalItemMelee(MOD_ID, "katana.manasteel",
                     new MeleeComponent(MeleeComponent.MeleeSpecs.KATANA, manaSteel),
                     "ingotManasteel").setTextureName(MOD_ID + ":manasteel/katana.manasteel");
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife")) {
-            knife = new ExArmItemMelee(MOD_ID, "knife.manasteel",
+            knife = new BotanicalItemMelee(MOD_ID, "knife.manasteel",
                     new MeleeCompKnife(manaSteel), "ingotManasteel")
                     .setTextureName(MOD_ID + ":manasteel/knife.manasteel");
             if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket"))
@@ -72,11 +71,11 @@ public class BotaniaIntegration {
                         .setTextureName(MOD_ID + ":manasteel/musketbayonet.manasteel");
         }
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear"))
-            spear = new ExArmItemMelee(MOD_ID, "spear.manasteel",
+            spear = new BotanicalItemMelee(MOD_ID, "spear.manasteel",
                     new MeleeCompSpear(manaSteel), "ingotManasteel")
                     .setTextureName(MOD_ID + ":manasteel/spear.manasteel");
         if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer"))
-            warhammer = new ExArmItemMelee(MOD_ID, "warhammer.manasteel",
+            warhammer = new BotanicalItemMelee(MOD_ID, "warhammer.manasteel",
                     new MeleeCompWarhammer(manaSteel), "ingotManasteel")
                     .setTextureName(MOD_ID + ":manasteel/warhammer.manasteel");
 

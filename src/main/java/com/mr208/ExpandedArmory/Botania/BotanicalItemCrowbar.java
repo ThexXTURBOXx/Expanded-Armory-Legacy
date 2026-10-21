@@ -41,6 +41,7 @@ public class BotanicalItemCrowbar extends ExArmItemCrowbar implements IManaUsing
 
     @Override
     public void onUpdate(ItemStack weapon, World world, Entity player, int num, boolean bool) {
+        super.onUpdate(weapon, world, player, num, bool);
         if (!world.isRemote && player instanceof EntityPlayer && weapon.getItemDamage() > 0 &&
             ManaItemHandler.requestManaExactForTool(weapon, (EntityPlayer) player, MANA_PER_DMG * 2, true))
             weapon.setItemDamage(weapon.getItemDamage() - 1);

@@ -6,6 +6,7 @@ import com.mr208.ExpandedArmory.IWeaponMaterialCheck;
 import java.util.Objects;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.Item;
+import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import org.jetbrains.annotations.NotNull;
@@ -14,12 +15,19 @@ public class ExArmItemMusket extends ItemMusket implements IWeaponMaterialCheck 
 
     private final int materialID;
     private final String repairMaterial;
+    private final EnumRarity itemRarity;
 
     public ExArmItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem,
                            String repairMaterial) {
+        this(modId, id, meleeComponent, bayonetItem, repairMaterial, EnumRarity.common);
+    }
+
+    public ExArmItemMusket(String modId, String id, MeleeComponent meleeComponent, Item bayonetItem,
+                           String repairMaterial, EnumRarity rarity) {
         super(modId, id, meleeComponent, bayonetItem);
         this.materialID = meleeComponent.weaponMaterial.ordinal();
         this.repairMaterial = repairMaterial;
+        this.itemRarity = rarity;
     }
 
     @Override
@@ -44,6 +52,11 @@ public class ExArmItemMusket extends ItemMusket implements IWeaponMaterialCheck 
             if (Objects.equals(OreDictionary.getOreName(ores), this.repairMaterial)) return true;
         }
         return super.getIsRepairable(itemToBeRepaired, repairMaterial);
+    }
+
+    @Override
+    public EnumRarity getRarity(ItemStack par1) {
+        return itemRarity;
     }
 
 }

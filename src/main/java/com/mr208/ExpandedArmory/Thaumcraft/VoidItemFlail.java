@@ -19,8 +19,13 @@ import thaumcraft.api.IWarpingGear;
 
 public class VoidItemFlail extends ThaumicItemFlail implements IWarpingGear {
 
-    public VoidItemFlail(String modId, String id, ToolMaterial toolMaterial, EnumRarity rarity, String repairMaterial) {
-        super(modId, id, toolMaterial, rarity, repairMaterial);
+    public VoidItemFlail(String modId, String id, ToolMaterial toolMaterial, String repairMaterial) {
+        super(modId, id, toolMaterial, repairMaterial);
+    }
+
+    public VoidItemFlail(String modId, String id, ToolMaterial toolMaterial, String repairMaterial,
+                         EnumRarity rarity) {
+        super(modId, id, toolMaterial, repairMaterial, rarity);
     }
 
     @Override
@@ -37,7 +42,8 @@ public class VoidItemFlail extends ThaumicItemFlail implements IWarpingGear {
     }
 
     @Override
-    public boolean hitEntity(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim, @NotNull EntityLivingBase attacker) {
+    public void applyEntityEffects(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
+                                   @NotNull EntityLivingBase attacker) {
         if (!victim.worldObj.isRemote && (!(victim instanceof EntityPlayer) || !(attacker instanceof EntityPlayer) ||
                                           MinecraftServer.getServer().isPVPEnabled())) {
             try {
@@ -45,7 +51,6 @@ public class VoidItemFlail extends ThaumicItemFlail implements IWarpingGear {
             } catch (Exception ignored) {
             }
         }
-        return super.hitEntity(weapon, victim, attacker);
     }
 
     @SideOnly(Side.CLIENT)

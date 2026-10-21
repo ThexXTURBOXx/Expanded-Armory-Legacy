@@ -22,10 +22,9 @@ public class BotanicalItemMelee extends ExArmItemMelee implements IManaUsingItem
     }
 
     @Override
-    public boolean hitEntity(@NotNull ItemStack itemWeapon, @NotNull EntityLivingBase victim,
-                             @NotNull EntityLivingBase attacker) {
-        if (usesMana(itemWeapon)) ManaHelper.damageItem(itemWeapon, 1, attacker, MANA_PER_DMG);
-        return super.hitEntity(itemWeapon, victim, attacker);
+    public void applyEntityEffects(@NotNull ItemStack weapon, @NotNull EntityLivingBase victim,
+                                   @NotNull EntityLivingBase attacker) {
+        if (usesMana(weapon)) ManaHelper.damageItem(weapon, 1, attacker, MANA_PER_DMG);
     }
 
     @Override
