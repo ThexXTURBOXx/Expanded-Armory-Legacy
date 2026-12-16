@@ -2,7 +2,7 @@ package com.mr208.ExpandedArmory.Botania;
 
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
-import com.mr208.ExpandedArmory.ExArmConfig;
+import com.mr208.ExpandedArmory.ExpandedArmory;
 import com.mr208.ExpandedArmory.Util.AccessHelper;
 import com.mr208.ExpandedArmory.WeaponBuilder;
 import com.mr208.ExpandedArmory.WeaponCollection;
@@ -21,7 +21,7 @@ public class BotaniaIntegration {
     public static Item crowbarManasteel;
 
     public static void initBotania() {
-        if (ExArmConfig.enableManaSteel) initManasteel();
+        if (ExpandedArmory.instance.config().enableManaSteel) initManasteel();
     }
 
     private static void initManasteel() {

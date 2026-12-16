@@ -3,7 +3,7 @@ package com.mr208.ExpandedArmory.AE2;
 import appeng.api.AEApi;
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
-import com.mr208.ExpandedArmory.ExArmConfig;
+import com.mr208.ExpandedArmory.ExpandedArmory;
 import com.mr208.ExpandedArmory.RegisterItems;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import net.minecraft.init.Items;
@@ -21,8 +21,8 @@ public class AE2Integration {
     public static Item.ToolMaterial netherQuartz;
 
     public static void initAE2() {
-        if (ExArmConfig.enableCertusQuartz) initCertus();
-        if (ExArmConfig.enableNetherQuartz) initNether();
+        if (ExpandedArmory.instance.config().enableCertusQuartz) initCertus();
+        if (ExpandedArmory.instance.config().enableNetherQuartz) initNether();
     }
 
     private static void initNether() {

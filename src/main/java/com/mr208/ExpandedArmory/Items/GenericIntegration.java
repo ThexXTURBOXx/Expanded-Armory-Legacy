@@ -74,33 +74,33 @@ public class GenericIntegration {
     private static void createNetheriteRecipes(@NotNull WeaponCollection weapons,
                                                @Nullable Object templateItem, @NotNull Object netheriteItem) {
         // Battleaxe
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && weapons.battleaxe != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("battleaxe") && weapons.battleaxe != null)
             createNetheriteRecipe(weapons.battleaxe, templateItem, netheriteItem, BalkonsWeaponMod.battleaxeDiamond);
         // Boomerang
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang") && weapons.boomerang != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("boomerang") && weapons.boomerang != null)
             createNetheriteRecipe(weapons.boomerang, templateItem, netheriteItem, BalkonsWeaponMod.boomerangDiamond);
         // Flail
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail") && weapons.flail != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("flail") && weapons.flail != null)
             createNetheriteRecipe(weapons.flail, templateItem, netheriteItem, BalkonsWeaponMod.flailDiamond);
         // Halberd
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd") && weapons.halberd != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("halberd") && weapons.halberd != null)
             createNetheriteRecipe(weapons.halberd, templateItem, netheriteItem, BalkonsWeaponMod.halberdDiamond);
         // Katana
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana") && weapons.katana != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("katana") && weapons.katana != null)
             createNetheriteRecipe(weapons.katana, templateItem, netheriteItem, BalkonsWeaponMod.katanaDiamond);
         // Knife
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife") && weapons.knife != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("knife") && weapons.knife != null) {
             createNetheriteRecipe(weapons.knife, templateItem, netheriteItem, BalkonsWeaponMod.knifeDiamond);
             // Musket with Bayonet
-            if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket") && weapons.musketWithBayonet != null)
+            if (BalkonsWeaponMod.instance.config().isEnabled("musket") && weapons.musketWithBayonet != null)
                 GameRegistry.addShapelessRecipe(new ItemStack(weapons.musketWithBayonet),
                         weapons.knife, BalkonsWeaponMod.musket);
         }
         // Spear
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear") && weapons.spear != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("spear") && weapons.spear != null)
             createNetheriteRecipe(weapons.spear, templateItem, netheriteItem, BalkonsWeaponMod.spearDiamond);
         // Warhammer
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer") && weapons.warhammer != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("warhammer") && weapons.warhammer != null)
             createNetheriteRecipe(weapons.warhammer, templateItem, netheriteItem, BalkonsWeaponMod.warhammerDiamond);
     }
 

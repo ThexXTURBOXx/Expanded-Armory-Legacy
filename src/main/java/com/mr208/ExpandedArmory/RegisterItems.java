@@ -53,24 +53,24 @@ public class RegisterItems {
         Item battleaxe = null, boomerang = null, flail = null, halberd = null, katana = null, knife = null,
                 musketWithBayonet = null, spear = null, warhammer = null;
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("battleaxe") && meleeFactory != null) {
             battleaxe = meleeFactory.create(modId, "battleaxe." + itemName,
                     new MeleeCompBattleaxe(material), repairItem);
             if (battleaxe != null) battleaxe.setTextureName(modId + ":" + itemName + "/battleaxe." + itemName);
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("boomerang") && meleeFactory != null) {
             boomerang = meleeFactory.create(modId, "boomerang." + itemName,
                     new MeleeCompBoomerang(material), repairItem);
             if (boomerang != null) boomerang.setTextureName(modId + ":" + itemName + "/boomerang." + itemName);
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail") && flailFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("flail") && flailFactory != null) {
             flail = flailFactory.create(modId, "flail." + itemName, material, repairItem);
             if (flail != null) flail.setTextureName(modId + ":" + itemName + "/flail." + itemName);
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("halberd") && meleeFactory != null) {
             halberd = meleeFactory.create(modId, "halberd." + itemName, new MeleeCompHalberd(material), repairItem);
             if (halberd != null) {
                 halberd.setTextureName(modId + ":" + itemName + "/halberd." + itemName);
@@ -78,18 +78,18 @@ public class RegisterItems {
             }
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("katana") && meleeFactory != null) {
             katana = meleeFactory.create(modId, "katana." + itemName,
                     new MeleeComponent(MeleeComponent.MeleeSpecs.KATANA, material), repairItem);
             if (katana != null) katana.setTextureName(modId + ":" + itemName + "/katana." + itemName);
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("knife") && meleeFactory != null) {
             knife = meleeFactory.create(modId, "knife." + itemName, new MeleeCompKnife(material), repairItem);
             if (knife != null) {
                 knife.setTextureName(modId + ":" + itemName + "/knife." + itemName);
 
-                if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket") && musketFactory != null) {
+                if (BalkonsWeaponMod.instance.config().isEnabled("musket") && musketFactory != null) {
                     musketWithBayonet = musketFactory.create(modId, "musketbayonet." + itemName,
                             new MeleeCompKnife(material), knife, repairItem);
                     if (musketWithBayonet != null)
@@ -98,7 +98,7 @@ public class RegisterItems {
             }
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("spear") && meleeFactory != null) {
             spear = meleeFactory.create(modId, "spear." + itemName, new MeleeCompSpear(material), repairItem);
             if (spear != null) {
                 spear.setTextureName(modId + ":" + itemName + "/spear." + itemName);
@@ -106,7 +106,7 @@ public class RegisterItems {
             }
         }
 
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer") && meleeFactory != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("warhammer") && meleeFactory != null) {
             warhammer = meleeFactory.create(modId, "warhammer." + itemName,
                     new MeleeCompWarhammer(material), repairItem);
             if (warhammer != null) warhammer.setTextureName(modId + ":" + itemName + "/warhammer." + itemName);
@@ -119,42 +119,42 @@ public class RegisterItems {
     public static void createWeaponRecipes(@NotNull WeaponCollection weapons,
                                            @NotNull Object stickItem, @NotNull Object materialItem) {
         // Battleaxe
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("battleaxe") && weapons.battleaxe != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("battleaxe") && weapons.battleaxe != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.battleaxe), "###", "#X#", " X ",
                     'X', stickItem, '#', materialItem));
         // Boomerang
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("boomerang") && weapons.boomerang != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("boomerang") && weapons.boomerang != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.boomerang), "XX#", "  X", "  X",
                     'X', "plankWood", '#', materialItem));
         // Flail
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("flail") && weapons.flail != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("flail") && weapons.flail != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.flail), "  O", " XO", "X #",
                     'X', stickItem, 'O', Items.string, '#', materialItem));
         // Halberd
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("halberd") && weapons.halberd != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("halberd") && weapons.halberd != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.halberd), " ##", " X#", "X  ",
                     'X', stickItem, '#', materialItem));
         // Katana
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("katana") && weapons.katana != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("katana") && weapons.katana != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.katana), "  #", " # ", "X  ",
                     'X', stickItem, '#', materialItem));
         // Knife
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("knife") && weapons.knife != null) {
+        if (BalkonsWeaponMod.instance.config().isEnabled("knife") && weapons.knife != null) {
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.knife), "#X",
                     'X', stickItem, '#', materialItem));
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(weapons.knife), "#", "X",
                     'X', stickItem, '#', materialItem));
             // Musket with Bayonet
-            if (BalkonsWeaponMod.instance.modConfig.isEnabled("musket") && weapons.musketWithBayonet != null)
+            if (BalkonsWeaponMod.instance.config().isEnabled("musket") && weapons.musketWithBayonet != null)
                 GameRegistry.addShapelessRecipe(new ItemStack(weapons.musketWithBayonet),
                         weapons.knife, BalkonsWeaponMod.musket);
         }
         // Spear
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("spear") && weapons.spear != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("spear") && weapons.spear != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(weapons.spear, "  #", " X ", "X  ",
                     'X', stickItem, '#', materialItem));
         // Warhammer
-        if (BalkonsWeaponMod.instance.modConfig.isEnabled("warhammer") && weapons.warhammer != null)
+        if (BalkonsWeaponMod.instance.config().isEnabled("warhammer") && weapons.warhammer != null)
             GameRegistry.addRecipe(new ShapedOreRecipe(weapons.warhammer, "#X#", "#X#", " X ",
                     'X', stickItem, '#', materialItem));
     }

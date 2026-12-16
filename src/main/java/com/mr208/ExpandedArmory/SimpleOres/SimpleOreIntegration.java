@@ -2,7 +2,7 @@ package com.mr208.ExpandedArmory.SimpleOres;
 
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
-import com.mr208.ExpandedArmory.ExArmConfig;
+import com.mr208.ExpandedArmory.ExpandedArmory;
 import com.mr208.ExpandedArmory.RegisterItems;
 import com.mr208.ExpandedArmory.Util.AccessHelper;
 import com.mr208.ExpandedArmory.WeaponCollection;
@@ -39,20 +39,20 @@ public class SimpleOreIntegration {
 
     public static void initSimpleMods() {
         if (Loader.isModLoaded("simpleores")) {
-            if (ExArmConfig.enableAdamantium) initAdamantium();
-            if (ExArmConfig.enableOnyx) initOnyx();
+            if (ExpandedArmory.instance.config().enableAdamantium) initAdamantium();
+            if (ExpandedArmory.instance.config().enableOnyx) initOnyx();
         }
 
         if (Loader.isModLoaded("fusion")) {
-            if (ExArmConfig.enableThyrium) initThyrium();
-            if (ExArmConfig.enableSinisite) initSinisite();
+            if (ExpandedArmory.instance.config().enableThyrium) initThyrium();
+            if (ExpandedArmory.instance.config().enableSinisite) initSinisite();
         }
 
         if (Loader.isModLoaded("netherrocks")) {
-            if (ExArmConfig.enableMalachite) initMalachite();
-            if (ExArmConfig.enableAshstone) initAshstone();
-            if (ExArmConfig.enableDragonstone) initDragonstone();
-            if (ExArmConfig.enableArgonite) initArgonite();
+            if (ExpandedArmory.instance.config().enableMalachite) initMalachite();
+            if (ExpandedArmory.instance.config().enableAshstone) initAshstone();
+            if (ExpandedArmory.instance.config().enableDragonstone) initDragonstone();
+            if (ExpandedArmory.instance.config().enableArgonite) initArgonite();
         }
     }
 

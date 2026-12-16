@@ -1,5 +1,6 @@
 package com.mr208.ExpandedArmory;
 
+import ckathode.weaponmod.network.MsgConfig;
 import com.mr208.ExpandedArmory.AE2.AE2Integration;
 import com.mr208.ExpandedArmory.Botania.BotaniaIntegration;
 import com.mr208.ExpandedArmory.FSP.FSPIntegration;
@@ -16,6 +17,7 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import makamys.mclib.core.MCLib;
 import makamys.mclib.core.MCLibModules;
+import net.minecraftforge.common.config.Configuration;
 import org.apache.logging.log4j.Logger;
 
 import static com.mr208.ExpandedArmory.ExArmRef.MOD_ID;
@@ -40,7 +42,28 @@ public class ExpandedArmory {
             modId = MOD_ID)
     public static EACommonProxy proxy;
 
+    public ExArmConfig modConfig;
+    private ExArmConfig syncedConfig;
+
     private boolean setupMCLib = false;
+
+    public ExpandedArmory() {
+        MsgConfig.registerConfig(MOD_ID, () -> modConfig, ExArmConfig::new, this::setSyncedConfig);
+    }
+
+    public ExArmConfig config() {
+        return syncedConfig != null ? syncedConfig : modConfig;
+    }
+
+    public void setSyncedConfig(ExArmConfig syncedConfig) {
+        if (syncedConfig == null) {
+            this.syncedConfig = null;
+        } else {
+            if (modConfig == null)
+                throw new IllegalStateException("Local config has not been initialized");
+            this.syncedConfig = syncedConfig;
+        }
+    }
 
     @Mod.EventHandler
     public void constructMod(FMLConstructionEvent event) {
@@ -65,8 +88,10 @@ public class ExpandedArmory {
             modLog.warn("Cannot setup MCLib - update checker won't work.");
         }
 
-        ExArmConfig.init(event.getSuggestedConfigurationFile());
-        if (ExArmConfig.enableFSP && Loader.isModLoaded("Steamcraft"))
+        modConfig = new ExArmConfig(new Configuration(event.getSuggestedConfigurationFile()));
+        modConfig.init();
+
+        if (config().enableFSP && Loader.isModLoaded("Steamcraft"))
             FSPIntegration.preInitFSP();
         GenericIntegration.preInitGI();
 
@@ -75,19 +100,19 @@ public class ExpandedArmory {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        if (ExArmConfig.enableBotania && Loader.isModLoaded("Botania"))
+        if (config().enableBotania && Loader.isModLoaded("Botania"))
             BotaniaIntegration.initBotania();
-        if (ExArmConfig.enableAEWeapons && Loader.isModLoaded("appliedenergistics2"))
+        if (config().enableAEWeapons && Loader.isModLoaded("appliedenergistics2"))
             AE2Integration.initAE2();
-        if (ExArmConfig.enableThaumcraftWeapons && Loader.isModLoaded("Thaumcraft"))
+        if (config().enableThaumcraftWeapons && Loader.isModLoaded("Thaumcraft"))
             ThaumcraftIntegration.initThaumcraft();
-        if (ExArmConfig.enableFSP && Loader.isModLoaded("Steamcraft"))
+        if (config().enableFSP && Loader.isModLoaded("Steamcraft"))
             FSPIntegration.initFSP();
-        if (ExArmConfig.enableSteel)
+        if (config().enableSteel)
             GenericIntegration.initSteel();
-        if (ExArmConfig.enableBronze)
+        if (config().enableBronze)
             GenericIntegration.initBronze();
-        if (ExArmConfig.enableNetherite)
+        if (config().enableNetherite)
             GenericIntegration.initNetherite();
         SimpleOreIntegration.initSimpleMods();
     }

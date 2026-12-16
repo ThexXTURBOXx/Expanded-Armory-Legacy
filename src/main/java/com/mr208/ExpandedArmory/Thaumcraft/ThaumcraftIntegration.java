@@ -2,7 +2,7 @@ package com.mr208.ExpandedArmory.Thaumcraft;
 
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
-import com.mr208.ExpandedArmory.ExArmConfig;
+import com.mr208.ExpandedArmory.ExpandedArmory;
 import com.mr208.ExpandedArmory.WeaponBuilder;
 import com.mr208.ExpandedArmory.WeaponCollection;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -16,8 +16,8 @@ public class ThaumcraftIntegration {
     public static WeaponCollection voidMetalWeapons;
 
     public static void initThaumcraft() {
-        if (ExArmConfig.enableThaumium) initThaumium();
-        if (ExArmConfig.enableVoidMetal) initVoidMetal();
+        if (ExpandedArmory.instance.config().enableThaumium) initThaumium();
+        if (ExpandedArmory.instance.config().enableVoidMetal) initVoidMetal();
     }
 
     private static void initVoidMetal() {

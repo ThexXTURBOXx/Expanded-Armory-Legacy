@@ -2,7 +2,7 @@ package com.mr208.ExpandedArmory.FSP;
 
 import ckathode.weaponmod.entity.projectile.MaterialRegistry;
 import com.mr208.ExpandedArmory.CustomMaterials;
-import com.mr208.ExpandedArmory.ExArmConfig;
+import com.mr208.ExpandedArmory.ExpandedArmory;
 import com.mr208.ExpandedArmory.Items.ItemIngot;
 import com.mr208.ExpandedArmory.RegisterItems;
 import com.mr208.ExpandedArmory.Util.AccessHelper;
@@ -28,8 +28,8 @@ public class FSPIntegration {
     }
 
     public static void initFSP() {
-        if (ExArmConfig.enableBrass) initBrass();
-        if (ExArmConfig.enableGildedIron) initGilded();
+        if (ExpandedArmory.instance.config().enableBrass) initBrass();
+        if (ExpandedArmory.instance.config().enableGildedIron) initGilded();
     }
 
     private static void initBrass() {
