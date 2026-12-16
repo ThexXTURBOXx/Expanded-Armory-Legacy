@@ -16,6 +16,7 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import makamys.mclib.core.MCLib;
 import makamys.mclib.core.MCLibModules;
+import org.apache.logging.log4j.Logger;
 
 import static com.mr208.ExpandedArmory.ExArmRef.MOD_ID;
 import static com.mr208.ExpandedArmory.ExArmRef.MOD_NAME;
@@ -32,20 +33,37 @@ public class ExpandedArmory {
 
     @Mod.Instance(MOD_ID)
     public static ExpandedArmory instance;
+    public static Logger modLog;
 
     @SidedProxy(clientSide = "com.mr208.ExpandedArmory.Proxy.EAClientProxy",
             serverSide = "com.mr208.ExpandedArmory.Proxy.EACommonProxy",
             modId = MOD_ID)
     public static EACommonProxy proxy;
 
+    private boolean setupMCLib = false;
+
     @Mod.EventHandler
     public void constructMod(FMLConstructionEvent event) {
-        MCLib.init();
+        try {
+            MCLib.init();
+            setupMCLib = true;
+        } catch (Throwable ignored) {
+        }
     }
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        MCLibModules.updateCheckAPI.submitModTask(MOD_ID, MOD_VER, UPDATE_JSON);
+        modLog = event.getModLog();
+
+        if (setupMCLib) {
+            try {
+                MCLibModules.updateCheckAPI.submitModTask(MOD_ID, MOD_VER, UPDATE_JSON);
+            } catch (Throwable t) {
+                modLog.warn("Could not execute update checker.", t);
+            }
+        } else {
+            modLog.warn("Cannot setup MCLib - update checker won't work.");
+        }
 
         ExArmConfig.init(event.getSuggestedConfigurationFile());
         if (ExArmConfig.enableFSP && Loader.isModLoaded("Steamcraft"))
