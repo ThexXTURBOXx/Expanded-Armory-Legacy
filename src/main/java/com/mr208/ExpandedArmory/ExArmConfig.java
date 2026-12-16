@@ -1,6 +1,9 @@
 package com.mr208.ExpandedArmory;
 
 import ckathode.weaponmod.network.MsgConfig.Synced;
+import cpw.mods.fml.client.event.ConfigChangedEvent;
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.common.config.Configuration;
 
 public class ExArmConfig {
@@ -82,6 +85,7 @@ public class ExArmConfig {
 
     public void init() {
         syncConfig(true);
+        FMLCommonHandler.instance().bus().register(this);
     }
 
     public void syncConfig(boolean load) {
@@ -154,6 +158,13 @@ public class ExArmConfig {
                 "Enables Argonite Weapons for Netherrocks");
 
         if (config.hasChanged()) config.save();
+    }
+
+    @SubscribeEvent
+    public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent e) {
+        if (ExArmRef.MOD_ID.equals(e.modID)) {
+            syncConfig(false);
+        }
     }
 
 }

@@ -26,7 +26,7 @@ import static com.mr208.ExpandedArmory.ExArmRef.MOD_VER;
 import static com.mr208.ExpandedArmory.ExArmRef.UPDATE_JSON;
 
 @Mod(modid = MOD_ID, name = MOD_NAME, version = MOD_VER,
-        acceptedMinecraftVersions = "@MC_RANGE@",
+        acceptedMinecraftVersions = "@MC_RANGE@", guiFactory = "com.mr208.ExpandedArmory.ExArmConfigGui$GuiFactory",
         dependencies = "required-after:Forge;required-after:weaponmod@@BWM_VERSION_RANGE@;" +
                        "after:Botania;after:appliedenergistics2;after:Thaumcraft;after:simpleores;after:fusion;" +
                        "after:netherrocks;after:Steamcraft;after:Railcraft;after:etfuturum;after:netheriteplus;" +
@@ -42,12 +42,14 @@ public class ExpandedArmory {
             modId = MOD_ID)
     public static EACommonProxy proxy;
 
+    @Deprecated // Use config() instead to profit from config syncing
     public ExArmConfig modConfig;
     private ExArmConfig syncedConfig;
 
     private boolean setupMCLib = false;
 
     public ExpandedArmory() {
+        instance = this;
         MsgConfig.registerConfig(MOD_ID, () -> modConfig, ExArmConfig::new, this::setSyncedConfig);
     }
 
