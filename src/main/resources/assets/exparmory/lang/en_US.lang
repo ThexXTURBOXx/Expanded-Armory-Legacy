@@ -1,5 +1,9 @@
 _comment=Expanded Armory language file en_US
 
+item.crowbar.manasteel.name=Manasteel Crowbar
+item.crowbar.resistance.name=Crowbar of the Resistance
+item.crowbar.resistance.desc=Made for the One Free Man
+
 item.battleaxe.thaumium.name=Thaumium Battleaxe
 item.boomerang.thaumium.name=Thaumium Boomerang
 item.flail.thaumium.name=Thaumium Flail
@@ -207,7 +211,3 @@ item.knife.dragonstone.name=Dragonstone Knife
 item.musketbayonet.dragonstone.name=Musket with Dragonstone Bayonet
 item.spear.dragonstone.name=Dragonstone Spear
 item.warhammer.dragonstone.name=Dragonstone Warhammer
-
-item.crowbar.manasteel.name=Manasteel Crowbar
-item.crowbar.resistance.name=Crowbar of the Resistance
-item.crowbar.resistance.desc=Made for the One Free Man
